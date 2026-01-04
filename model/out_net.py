@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-class MeshOffsetNetLite(nn.Module):
+class VAN(nn.Module):
     def __init__(self, pose_dim=72, feat_dim=64,max_offset=0.003):
         super().__init__()
         self.max_offset = max_offset
@@ -44,13 +44,5 @@ class MeshOffsetNetLite(nn.Module):
 
         fused = v_feat + p_feat                   # 融合局部和全局条件
         offsets = self.mixer(fused).squeeze(-1)   # (B, N)
-        ##############
 
-        # # # 计算每个 batch 中的最大绝对偏移
-        # max_raw = offsets.abs().view(B, -1).max(dim=1)[0]  # (B,)
-        # # 计算缩放因子，不超过 1
-        # scale = (self.max_offset / (max_raw + 1e-6)).clamp(max=1.0)  # (B,)
-        # scale = scale.view(B, 1)  # 方便广播到 N 维
-        # # 统一缩放所有偏移
-        # offsets = offsets * scale  # (B, N)
         return offsets

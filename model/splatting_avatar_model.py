@@ -20,7 +20,7 @@ from .gauss_base import GaussianBase, to_abs_path, to_cache_path
 import cv2
 import matplotlib.pyplot as plt
 import torch.nn.functional as F
-from .out_net import MeshOffsetNetLite
+from .out_net import VAN
 from plyfile import PlyData, PlyElement
 
 
@@ -49,7 +49,7 @@ class SplattingAvatarModel(GaussianBase):
 
 
         self.max_offset = config.max_offset
-        self.offsetNet =  MeshOffsetNetLite().to(self.device)
+        self.offsetNet =  VAN().to(self.device)
 
 
         if config is not None:

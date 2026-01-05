@@ -61,7 +61,6 @@ mv /path/to/smpl/models/basicmodel_m_lbs_10_207_0_v1.0.0.pkl model/smplx_utils/s
 ```
 
 ## Preparing dataset
-We provide the preprocessed data of the 10 subjects used in the paper.
 
 We use [Yolov8](https://github.com/Owen718/Head-Detection-Yolov8.git) for human facial detection.
 
@@ -113,8 +112,6 @@ smpldata/         # SMPL human body data
 ## Training
 ```
 python train_splatting_avatar.py --config configs/splatting_avatar.yaml --dat_dir <path/to/subject>
-# for example:
-python train_splatting_avatar.py --config configs/splatting_avatar.yaml --dat_dir /path-to/bala
 ```
 ## Evaluation
 ```
